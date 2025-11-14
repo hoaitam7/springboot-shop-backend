@@ -1,0 +1,55 @@
+# ===============================================
+# Cấu hình Database, JPA, Flyway và Logging
+# ===============================================
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/store_api
+    username: root
+    password: # Để trống nếu không có password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true # Thêm comment vào SQL (tùy chọn)
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+logging:
+  level:
+    # Hiển thị SQL
+    org:
+      hibernate:
+        SQL: DEBUG
+        # Hiển thị giá trị parameter
+        type:
+          descriptor:
+            sql:
+              BasicBinder: TRACE
+
+# ===============================================
+# SPRINGDOC OPENAPI (SWAGGER) CONFIGURATION
+# ===============================================
+springdoc:
+  # Tùy chỉnh URL truy cập Swagger UI
+  swagger-ui:
+    path: /swagger-ui.html
+
+  # Tùy chỉnh thông tin API hiển thị trên trang Swagger
+  info:
+    title: Store API Documentation
+    description: API for Products, Orders, and Users management.
+    version: v1.0.0
+    contact:
+      email: support@store.com
+jwt:
+  # Cần tạo một chuỗi Base64 32 ký tự (256 bits) cho Secret Key.
+  # Vui lòng thay thế chuỗi này bằng khóa bí mật ngẫu nhiên của riêng bạn.
+  # Ví dụ: chuỗi Base64 hợp lệ, dài khoảng 43-44 ký tự, đã được mã hóa từ 32 bytes ngẫu nhiên.
+  secret:
+    key: "Q09ERVdJVEhNT1NISVMgU1VQRVIgU0VDUkVUIEtFWSAxMjM0NTY3OA=="

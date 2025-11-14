@@ -1,0 +1,20 @@
+package com.codewithmosh.store.dtos;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.Getter;
+
+import java.math.BigDecimal;
+
+@Data
+@AllArgsConstructor
+@Getter
+public class ProductDTO {
+    private  Long id;
+    private  String name;
+    private BigDecimal price;
+    private  String description;
+    private Byte categoryId;
+    private  Integer stock_quantity;
+    private String img;
+}
