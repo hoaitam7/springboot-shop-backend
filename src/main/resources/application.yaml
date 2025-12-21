@@ -1,11 +1,17 @@
 # ===============================================
 # Cấu hình Database, JPA, Flyway và Logging
 # ===============================================
+#spring:
+#  datasource:
+#    url: jdbc:mysql://localhost:3306/store_api
+#    username: root
+#    password: # Để trống nếu không có password
+#    driver-class-name: com.mysql.cj.jdbc.Driver
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/store_api
-    username: root
-    password: # Để trống nếu không có password
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
@@ -22,15 +28,15 @@ spring:
 
 logging:
   level:
-    # Hiển thị SQL
-    org:
-      hibernate:
-        SQL: DEBUG
-        # Hiển thị giá trị parameter
-        type:
-          descriptor:
-            sql:
-              BasicBinder: TRACE
+    # 1. Quan trọng: Debug Security để biết tại sao bị 403
+    org.springframework.security: DEBUG
+
+    # 2. Hiển thị SQL (Sửa lại phân cấp cho gọn)
+    org.hibernate.SQL: DEBUG
+
+    # 3. Hiển thị giá trị tham số truyền vào SQL
+    org.hibernate.orm.results.graph.ast: TRACE
+    org.hibernate.resource.transaction: DEBUG
 
 # ===============================================
 # SPRINGDOC OPENAPI (SWAGGER) CONFIGURATION
@@ -53,3 +59,5 @@ jwt:
   # Ví dụ: chuỗi Base64 hợp lệ, dài khoảng 43-44 ký tự, đã được mã hóa từ 32 bytes ngẫu nhiên.
   secret:
     key: "Q09ERVdJVEhNT1NISVMgU1VQRVIgU0VDUkVUIEtFWSAxMjM0NTY3OA=="
+server:
+  port: ${PORT:8080}

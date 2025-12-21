@@ -63,6 +63,7 @@ public class SecurityConfig {
                         // Cho phép Swagger UI và API docs không cần token
                         .requestMatchers(SWAGGER_WHITELIST).permitAll()
                         // Public: chỉ GET
+                        .requestMatchers("/error").permitAll()
                         .requestMatchers(HttpMethod.GET, "/products/**", "/categories/**").permitAll()
 
                         // Checkout, POST dữ liệu đơn hàng cần login
